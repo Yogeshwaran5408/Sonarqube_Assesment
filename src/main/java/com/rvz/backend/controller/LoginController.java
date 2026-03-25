@@ -16,12 +16,13 @@ import com.rvz.backend.service.LoginService;
 public class LoginController {
 	
 	@Autowired
-	LoginService lService;
+	LoginService loginService;
 	
 	@PostMapping
 	public boolean checkCredentials( @RequestBody LoginCredentials credentials)
 	{
 		
-		return lService.checkCredentials(credentials) ;
+		return loginService.checkCredentials(credentials) ;
 	}
 }
+ 

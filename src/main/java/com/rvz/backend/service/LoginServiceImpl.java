@@ -22,10 +22,7 @@ public class LoginServiceImpl implements LoginService {
 		{
 		return true;	
 		}
-		else
-		{
 		return false;
-		}
 	}
 
 }

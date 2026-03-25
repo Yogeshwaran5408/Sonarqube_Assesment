@@ -9,6 +9,6 @@ import com.rvz.backend.model.LoginCredentials;
 public interface LoginRepo extends JpaRepository<LoginCredentials, String> {
 
 
-	LoginCredentials findByUserNameAndPassword(String userName,String Password);
+	LoginCredentials findByUserNameAndPassword(String userName,String password);
 
 }

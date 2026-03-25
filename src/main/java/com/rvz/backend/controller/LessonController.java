@@ -22,29 +22,28 @@ import com.rvz.backend.service.LessonService;
 public class LessonController {
 	
 	@Autowired
-	private LessonService lServcie;
+	private LessonService lessonService;
 	@GetMapping
 	public List<Lesson> getLesson()
 	{
-		return lServcie.getLesson();
+		return lessonService.getLesson();
 	}
 	@PostMapping
-	public String addLesson(@RequestBody Lesson l)
+	public String addLesson(@RequestBody Lesson lesson)
 	{
-		System.out.println(l.getLessonName());
-		return lServcie.addLesson(l);
+		return lessonService.addLesson(lesson);
 	}
 	@DeleteMapping("/{id}")
 	public String deleteLesson( @PathVariable int id)
 	{
-		return lServcie.deleteLesson(id);
+		return lessonService.deleteLesson(id);
 	}
 	
 	@PutMapping("/{id}")
 	public String updateLesson( @PathVariable int id,@RequestBody Lesson l)
 	{
 		
-		return lServcie.update(id,l);
+		return lessonService.updateLesson(id,l); 
 	}
 
 }

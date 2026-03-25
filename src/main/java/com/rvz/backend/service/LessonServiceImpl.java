@@ -19,41 +19,35 @@ public class LessonServiceImpl implements LessonService{
 		return lRepo.findAll() ;
 	}
 	@Override
-	public String addLesson(Lesson l) {
-		// TODO Auto-generated method stub
-		System.out.println(l.getLessonName());
-		Lesson saved= lRepo.save(l);
+	public String addLesson(Lesson lesson) {
+		System.out.println(lesson.getLessonName());
+		Lesson saved= lRepo.save(lesson);
 		if(saved!=null)
 		{
 			return "Lesson Added";
 		}
-		else
-		{
-			return "Error Occured while Adding";
-		}
+		return "Error Occured while Adding";
+	
 	}
 	@Override
 	public String deleteLesson(int id) {
-		// TODO Auto-generated method stub
 		Optional<Lesson> lesson=lRepo.findById(id);
 		if(lesson.isPresent())
 		{
 			lRepo.deleteById(id);
 			return "Lesson Deleted";
 		}
-		else
-		{
-			return "Lesson Id Not Found";
-		}
+		return "Lesson Id Not Found";
+		
 	}
-	@Override
-	public String update(int id,Lesson l) {
+	@Override 
+	public String updateLesson(int id,Lesson l) {
 		Optional<Lesson> lesson=lRepo.findById(id);
 		if(lesson.isPresent())
 		{
-			l.setLessonId(id);
+			l.setLessonId(id); 
 			lRepo.save(l);
-			return "Lesson Updated";
+			return "Lesson Updated"; 
 		}
 		else
 		{

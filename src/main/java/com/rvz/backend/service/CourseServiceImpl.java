@@ -16,21 +16,17 @@ public class CourseServiceImpl implements CourseService{
 	
 	@Override
 	public List<Course> viewCourse() {
-		// TODO Auto-generated method stub
 		return cRepo.findAll();
 	}
 
 	@Override
-	public String addCourse(Course c) {
-		Course saved=cRepo.save(c);
+	public String addCourse(Course course) {
+		Course saved=cRepo.save(course);
 		if(saved!=null)
 		{
 			return "Course Saved";
-		}
-		else
-		{
-			return "Error occured while adding";
-		}
+		}	
+		return "Error occured while adding";
 	}
 
 }

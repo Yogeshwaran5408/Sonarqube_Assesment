@@ -10,23 +10,23 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 
 @Entity
-public class Course {
+public class Course { 
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int courseId;
-	private String courseName;
-	private String courseDept;
+	private String courseName; 
+	private String courseDept;    
 	private String courseStartDate;
-	private String courseEndDate;
+	private String courseEndDate;   
 	
 	@OneToMany(mappedBy = "course",cascade = CascadeType.ALL,orphanRemoval = true)
-	List<Lesson> listLesson;
+	private List<Lesson> listLesson;
 	
 	public int getCourseId() {
 		return courseId;
 	}
-	public void setCourseId(int courseId) {
+	public void setCourseId(int courseId) { 
 		this.courseId = courseId;
 	}
 	public String getCourseName() {
@@ -53,6 +53,4 @@ public class Course {
 	public void setCourseEndDate(String courseEndDate) {
 		this.courseEndDate = courseEndDate;
 	}
-	
-	
 }

@@ -8,10 +8,10 @@ public interface LessonService {
 
 	List<Lesson> getLesson();
 
-	String addLesson(Lesson l);
+	String addLesson(Lesson lesson);
 
 	String deleteLesson(int id);
 
-	String update(int id,Lesson l);
+	String updateLesson(int id,Lesson lesson);
 
 }

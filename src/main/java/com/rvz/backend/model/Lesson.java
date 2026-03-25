@@ -1,6 +1,5 @@
 package com.rvz.backend.model;
 
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,16 +17,16 @@ public class Lesson {
 	private String lessonDifficulty;
 	
 	@ManyToOne
-	@JoinColumn(name="courseId")
-	public Course course;
+	@JoinColumn(name="courseId") 
+	private Course course;
 	public int getLessonId() {
 		return lessonId;
 	}
 	public void setLessonId(int lessonId) {
 		this.lessonId = lessonId;
 	}
-	public String getLessonName() {
-		return lessonName;
+	public String getLessonName() { 
+		return lessonName; 
 	}
 	public void setLessonName(String lessonName) {
 		this.lessonName = lessonName;
@@ -39,12 +38,10 @@ public class Lesson {
 		this.lessonCategory = lessonCategory;
 	}
 	public String getLessonDifficulty() {
-		return lessonDifficulty;
+		return lessonDifficulty; 
 	}
 	public void setLessonDifficulty(String lessonDifficulty) {
 		this.lessonDifficulty = lessonDifficulty;
 	}
 	
-	
-
 }

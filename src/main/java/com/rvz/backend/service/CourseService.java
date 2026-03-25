@@ -8,6 +8,6 @@ public interface CourseService {
 
 	List<Course> viewCourse();
 
-	String addCourse(Course c);
+	String addCourse(Course course);
 
 }
